@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tyller — Steering AI coding agents</title>
+  <meta name="description" content="Run your coding agents in real terminals, coordinate workers and open the same workspace on your desktop or in a paired browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tyller — Steering AI coding agents">
+  <meta property="og:description" content="A lightweight, terminal-first IDE for the coding agents you already use.">
+  <meta property="og:image" content="./assets/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tyller’s prompt tiller icon and the tagline Steering AI coding agents">
+  <link rel="icon" href="./assets/icon.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./site.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#top"><img src="./assets/tyller.svg" width="36" height="36" alt="">Tyller</a>
+    <nav aria-label="Main">
+      <a href="#workspace">Workspace</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/mahdyarief/tyller">GitHub</a>
+    </nav>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="mark"><img src="./assets/tyller.svg" width="88" height="88" alt=""></div>
+      <h1>Tyller</h1>
+      <p class="tagline">Steering AI coding agents</p>
+      <p class="intro">A lightweight, terminal-first IDE for engineering managers, tech leads, founders and solo builders who run several agents, review their work and decide what ships.</p>
+      <div class="actions">
+        <a class="button primary" id="download" href="https://github.com/mahdyarief/tyller/releases">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2.99969 17.0002C2.99969 17.9302 2.99969 18.3952 3.10192 18.7767C3.37932 19.8119 4.18796 20.6206 5.22324 20.898C5.60474 21.0002 6.06972 21.0002 6.99969 21.0002L16.9997 21.0002C17.9297 21.0002 18.3947 21.0002 18.7762 20.898C19.8114 20.6206 20.6201 19.8119 20.8975 18.7767C20.9997 18.3952 20.9997 17.9302 20.9997 17.0002"/><path d="M16.4998 11.5002C16.4998 11.5002 13.1856 16.0002 11.9997 16.0002C10.8139 16.0002 7.49976 11.5002 7.49976 11.5002M11.9997 15.0002V3.00016"/></svg><span>Download</span>
+        </a>
+        <a class="button" href="https://github.com/mahdyarief/tyller">GitHub <span aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6.65032C9 6.65032 15.9383 6.10759 16.9154 7.08463C17.8924 8.06167 17.3496 15 17.3496 15M16.5 7.5L6.5 17.5"/></svg></span></a>
+      </div>
+      <div class="command">
+        <code>npm i -g tyller</code>
+        <button hidden aria-label="Copy npm install command" title="Copy command"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 14.5C7.5 11.2002 7.5 9.55025 8.52513 8.52513C9.55025 7.5 11.2002 7.5 14.5 7.5C17.7998 7.5 19.4497 7.5 20.4749 8.52513C21.5 9.55025 21.5 11.2002 21.5 14.5C21.5 17.7998 21.5 19.4497 20.4749 20.4749C19.4497 21.5 17.7998 21.5 14.5 21.5C11.2002 21.5 9.55025 21.5 8.52513 20.4749C7.5 19.4497 7.5 17.7998 7.5 14.5Z"/><path d="M7.5 16.5C6.10355 16.5 5.40533 16.5 4.84402 16.3036C3.83866 15.9518 3.0482 15.1613 2.69641 14.156C2.5 13.5947 2.5 12.8964 2.5 11.5V9.5C2.5 6.20017 2.5 4.55025 3.52513 3.52513C4.55025 2.5 6.20017 2.5 9.5 2.5H11.5C12.8964 2.5 13.5947 2.5 14.156 2.69641C15.1613 3.0482 15.9518 3.83866 16.3036 4.84402C16.5 5.40533 16.5 6.10355 16.5 7.5"/></svg></button>
+        <span role="status"></span>
+      </div>
+    </section>
+
+    <section id="workspace" class="pain">
+      <h2>Running several agents at once?</h2>
+      <ul>
+        <li>Which agent is waiting for my answer?</li>
+        <li>Do I need another app to read the report?</li>
+        <li>Can I review the work after I leave my desk?</li>
+      </ul>
+    </section>
+
+    <section class="feature">
+      <div>
+        <h2>See who needs you</h2>
+        <p>Open a project as a Space. Run agents in real terminals and see their status on each tab.</p>
+        <p>Turn on orchestration to let a coordinator propose workers. Approve their starts, answer questions and review task reports in the Agents panel.</p>
+      </div>
+      <figure>
+        <div class="window" aria-hidden="true">
+          <div class="bar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12C2 8.31087 2 6.4663 2.81382 5.15877C3.1149 4.67502 3.48891 4.25427 3.91891 3.91554C5.08116 3 6.72077 3 10 3H14C17.2792 3 18.9188 3 20.0811 3.91554C20.5111 4.25427 20.8851 4.67502 21.1862 5.15877C22 6.4663 22 8.31087 22 12C22 15.6891 22 17.5337 21.1862 18.8412C20.8851 19.325 20.5111 19.7457 20.0811 20.0845C18.9188 21 17.2792 21 14 21H10C6.72077 21 5.08116 21 3.91891 20.0845C3.48891 19.7457 3.1149 19.325 2.81382 18.8412C2 17.5337 2 15.6891 2 12Z"/><path d="M9.5 3L9.5 21"/><path d="M5 7H6M5 10H6"/></svg><span>atlas</span><span class="active">Search</span><span class="plus">+</span><span class="agents">Agents</span></div>
+          <div class="panes">
+            <div class="terminal">
+              <div class="tabs"><span class="active"><i></i>Codex</span><span>Claude Code</span></div>
+              <div class="output">
+                <div><b>~/atlas</b> $ codex</div>
+                <p><b>›</b> Split the search work between two workers.</p>
+                <div>• Review the ranking rules</div>
+                <div>• Test the search route</div>
+                <p>Waiting for reports…</p>
+              </div>
+            </div>
+            <div class="tasks">
+              <div>Agents &amp; tasks</div>
+              <p><i></i>Codex <small>Coordinator</small></p>
+              <div>Needs you</div>
+              <p class="question">Review ranking rules <small>Claude Code · Worker</small><strong>Include archived items?</strong></p>
+              <div>In progress</div>
+              <p>Test search route <small>OpenCode · Worker</small></p>
+            </div>
+          </div>
+          <div class="status"><span>atlas</span><span>main</span><span>App</span></div>
+        </div>
+        <figcaption>Illustration of the Agents panel</figcaption>
+      </figure>
+    </section>
+
+    <section class="feature">
+      <div>
+        <h2>Read the results beside the terminal</h2>
+        <p>Split a tab to inspect a plan while your agent works. Preview Markdown, PDF, Word documents (.docx) and Excel spreadsheets (.xlsx).</p>
+        <p>Use the file explorer to find the changes, then review diffs and stage individual hunks in the Git panel.</p>
+      </div>
+      <figure>
+        <div class="window" aria-hidden="true">
+          <div class="bar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12C2 8.31087 2 6.4663 2.81382 5.15877C3.1149 4.67502 3.48891 4.25427 3.91891 3.91554C5.08116 3 6.72077 3 10 3H14C17.2792 3 18.9188 3 20.0811 3.91554C20.5111 4.25427 20.8851 4.67502 21.1862 5.15877C22 6.4663 22 8.31087 22 12C22 15.6891 22 17.5337 21.1862 18.8412C20.8851 19.325 20.5111 19.7457 20.0811 20.0845C18.9188 21 17.2792 21 14 21H10C6.72077 21 5.08116 21 3.91891 20.0845C3.48891 19.7457 3.1149 19.325 2.81382 18.8412C2 17.5337 2 15.6891 2 12Z"/><path d="M9.5 3L9.5 21"/><path d="M5 7H6M5 10H6"/></svg><span>atlas</span><span class="active">Review</span><span class="plus">+</span></div>
+          <div class="panes">
+            <div class="terminal">
+              <div class="tabs"><span class="active"><i></i>OpenCode</span></div>
+              <div class="output">
+                <div><b>~/atlas</b> $ opencode</div>
+                <p><b>›</b> Compare the two ranking rules and save the results.</p>
+                <div>• Ran the search tests</div>
+                <div>• Wrote results.xlsx</div>
+              </div>
+            </div>
+            <div class="sheet">
+              <div class="tabs"><span>plan.md</span><span class="active">results.xlsx</span></div>
+              <div>4 rows · 3 columns</div>
+              <table>
+                <tr><td>Query</td><td>Exact</td><td>Prefix</td></tr>
+                <tr><td>map</td><td>12</td><td>18</td></tr>
+                <tr><td>trail</td><td>4</td><td>7</td></tr>
+                <tr><td>lake</td><td>9</td><td>11</td></tr>
+              </table>
+            </div>
+          </div>
+          <div class="status"><span>atlas</span><span>main</span><span>App</span></div>
+        </div>
+        <figcaption>Illustration of a spreadsheet preview</figcaption>
+      </figure>
+    </section>
+
+    <section class="feature" id="remote">
+      <div>
+        <h2>Run it anywhere</h2>
+        <p>On Windows, macOS or Linux, turn on Remote in Settings and pair a device. Open the same Spaces at <code>/app</code> in a browser or on your phone.</p>
+        <h3>On a headless server</h3>
+        <ol>
+          <li>Install Tyller on your VPS. On Linux, include WebKitGTK 4.1 and GTK 3.</li>
+          <li>On your Tailscale network, start <code>tyller --remote-serve --bind tailscale</code>.</li>
+          <li>Open the one-time pairing link printed by the server on your first device. Use <code>/app</code> for the full workspace.</li>
+        </ol>
+      </div>
+      <figure>
+        <div class="network" aria-hidden="true">
+          <div class="hosts">
+            <div class="device"><span>Desktop</span><code>Settings → Remote</code></div>
+            <div class="device"><span>Headless server</span><code>tyller --remote-serve</code></div>
+          </div>
+          <div class="pair">Pair a device</div>
+          <div class="devices">
+            <div class="device browser"><span>Browser · /app</span><code><b>~/atlas</b> $ git status</code><code>On branch main</code></div>
+            <div class="device phone"><span>Phone · /app</span><code>atlas</code><code>Agents</code><code>Needs you</code></div>
+          </div>
+        </div>
+        <figcaption>Either host can serve the workspace to paired devices</figcaption>
+      </figure>
+    </section>
+
+    <section class="cli">
+      <h2>Bring your own agents</h2>
+      <p>Tyller runs the CLIs you already use. It has no built-in AI.</p>
+      <p>Claude Code · Codex · Antigravity · OpenCode · Kilo Code · CommandCode · Pi</p>
+    </section>
+
+    <section id="install">
+      <h2>Install Tyller <span id="version"></span></h2>
+      <p>Run <code>npm i -g tyller</code> and then <code>tyller</code>, or download an installer.</p>
+      <div class="installers">
+        <a href="https://github.com/mahdyarief/tyller/releases" data-os="Windows">Windows <small>x64 · EXE</small></a>
+        <a href="https://github.com/mahdyarief/tyller/releases" data-os="macOS" data-arch="aarch64">macOS <small>Apple silicon · DMG</small></a>
+        <a href="https://github.com/mahdyarief/tyller/releases" data-os="macOS" data-arch="x64">macOS <small>Intel · DMG</small></a>
+        <a href="https://github.com/mahdyarief/tyller/releases" data-os="Linux" data-arch="amd64">Linux <small>x64 · AppImage</small></a>
+        <a href="https://github.com/mahdyarief/tyller/releases" data-os="Linux" data-arch="aarch64">Linux <small>arm64 · AppImage</small></a>
+      </div>
+      <a class="releases" href="https://github.com/mahdyarief/tyller/releases">All releases <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6.65032C9 6.65032 15.9383 6.10759 16.9154 7.08463C17.8924 8.06167 17.3496 15 17.3496 15M16.5 7.5L6.5 17.5"/></svg></a>
+    </section>
+  </main>
+  <footer>
+    <a class="brand" href="#top"><img src="./assets/logo.png" width="32" height="32" alt="">Tyller</a>
+    <p>Open source under the <a href="./LICENSE">Apache License 2.0</a></p>
+    <a href="https://github.com/mahdyarief/tyller">Source on GitHub <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6.65032C9 6.65032 15.9383 6.10759 16.9154 7.08463C17.8924 8.06167 17.3496 15 17.3496 15M16.5 7.5L6.5 17.5"/></svg></a>
+  </footer>
+</body>
+</html>
