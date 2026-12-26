@@ -2,13 +2,13 @@
   font-family: Inter;
   src: url("./assets/inter.woff2") format("woff2");
   font-weight: 100 900;
-  font-display: swap;
+  font-display: optional;
 }
 
 @font-face {
   font-family: "JetBrains Mono";
   src: url("./assets/jetbrains-mono.woff2") format("woff2");
-  font-display: swap;
+  font-display: optional;
 }
 
 :root {
@@ -86,13 +86,7 @@ section {
 .hero, .pain, .cli, #install { text-align: center; }
 .hero { padding-top: clamp(48px, 7vw, 80px); }
 .mark img { display: block; margin: 0 auto 16px; }
-@media (prefers-reduced-motion: no-preference) {
-  .mark img { animation: steer .65s ease-out; }
-  @keyframes steer {
-    0% { transform: rotate(-7deg); }
-    60% { transform: rotate(2deg); }
-  }
-}
+.tyller-mark, .tyller-track { display: none; }
 .tagline {
   margin-top: 8px;
   color: var(--foreground);
@@ -110,6 +104,7 @@ section {
   font-weight: 500;
 }
 .button { justify-content: center; gap: 8px; padding: 0 18px; min-height: 44px; }
+#download { width: 15.5em; padding-inline: 12px; justify-content: flex-start; white-space: nowrap; }
 .button:hover, .installers a:hover, button:hover { background: var(--secondary); color: var(--foreground); }
 .primary, .primary:hover { background: var(--foreground); color: var(--background); }
 .primary:hover { opacity: .9; }
@@ -125,7 +120,7 @@ section {
   min-height: 44px;
 }
 .command code { margin-right: 8px; }
-.command:has(button[hidden]) { padding-right: 8px; }
+.command button[hidden] { display: block; visibility: hidden; }
 button {
   width: 44px;
   height: 44px;
@@ -198,6 +193,15 @@ i {
   margin-right: 8px;
 }
 .output { padding: 16px; }
+.terminal-step::after {
+  content: "";
+  display: inline-block;
+  width: .55em;
+  height: 1em;
+  margin-left: .25em;
+  vertical-align: -.12em;
+  background: currentColor;
+}
 .output p { font: inherit; color: var(--foreground); margin-block: 16px; }
 .output b, .device b, .question strong, .releases { color: var(--sidebar-ring); }
 .tasks, .sheet { border-left: 1px solid var(--border); }
@@ -267,7 +271,14 @@ tr:first-child { background: var(--card); }
   font-size: .8125rem;
   text-wrap: balance;
 }
-#version { color: var(--sidebar-ring); font: 1rem var(--mono); }
+#install h2 { position: relative; }
+#version {
+  position: absolute;
+  inset: 100% 0 auto;
+  color: var(--sidebar-ring);
+  font: 1rem var(--mono);
+}
+#install > p { margin-top: 32px; }
 .installers {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -294,6 +305,7 @@ footer p { margin: 0; }
   .hero { padding-bottom: 56px; }
   .mark img { width: 72px; height: 72px; }
   .button { padding-inline: 12px; font-size: .875rem; }
+  #download { width: 15em; padding-inline: 10px; }
   .actions { gap: 8px; }
   .pain ul, footer { display: flex; flex-direction: column; gap: 12px; }
   .pain li + li { border: 0; }
@@ -306,4 +318,101 @@ footer p { margin: 0; }
   .devices code, .devices span { padding-inline: 8px; }
   .installers { grid-template-columns: repeat(2, 1fr); }
   .installers a:first-child { grid-column: 1 / -1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The boot and reconnect mark from Tyller's web/boot.css. */
+  .mark:has(.tyller-mark) img { display: none; }
+  .tyller-mark {
+    display: block;
+    position: relative;
+    width: 88px;
+    height: 88px;
+    margin: 0 auto 16px;
+    border-radius: 22.46%;
+    background: #1e1e1e;
+    color: #e2e2e2;
+  }
+  .tyller-mark svg {
+    display: block;
+    animation: tyller-prompt 2s ease-in-out infinite;
+  }
+  .tyller-mark::after {
+    content: "";
+    position: absolute;
+    left: 58.7%;
+    top: 66.2%;
+    width: 23.6%;
+    height: 9%;
+    border-radius: 999px;
+    background: currentColor;
+    animation: tyller-cursor 2s ease-in-out infinite;
+  }
+  @media (max-width: 620px) {
+    .tyller-mark { width: 72px; height: 72px; }
+  }
+  .tyller-track:not([hidden]) {
+    display: block;
+    position: absolute;
+    top: calc(100% + 10px);
+    left: calc(50% - 60px);
+    width: 120px;
+    height: 3px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: color-mix(in srgb, currentColor 20%, transparent);
+  }
+  .tyller-track::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 32%;
+    border-radius: inherit;
+    background: currentColor;
+    animation: tyller-progress 1.8s ease-in-out infinite;
+  }
+  @keyframes tyller-prompt {
+    0%, 100% { transform: translateX(-3px); opacity: 0.45; }
+    30%, 75% { transform: translateX(0); opacity: 1; }
+  }
+  @keyframes tyller-cursor {
+    0%, 22%, 58%, 100% { opacity: 0.15; }
+    32%, 48%, 68%, 88% { opacity: 1; }
+  }
+  @keyframes tyller-progress {
+    0% { transform: translateX(-50%); opacity: 0.35; }
+    20%, 80% { opacity: 1; }
+    100% { transform: translateX(262.5%); opacity: 0.35; }
+  }
+
+  .entered:not(:focus-within) {
+    animation: scene-in 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .entered .terminal-step {
+    animation: line-in 240ms cubic-bezier(0.16, 1, 0.3, 1) 320ms backwards;
+  }
+  .entered .terminal-step::after {
+    animation: terminal-caret 1.2s steps(1, end) infinite;
+  }
+  .entered .attention { animation: tyller-attention 1.6s steps(8, end) 3; }
+  @keyframes scene-in {
+    from { opacity: 0; transform: translateY(8px); }
+  }
+  @keyframes line-in {
+    from { opacity: 0; transform: translateY(2px); }
+  }
+  @keyframes terminal-caret {
+    50% { opacity: 0; }
+  }
+  @keyframes tyller-attention {
+    50% { opacity: 0.3; }
+  }
+  .button, button, .installers a {
+    transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1),
+                opacity 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  :is(.button, button, .installers a):is(:hover, :focus-visible) {
+    transform: translateY(-1px);
+  }
+  :is(.button, button, .installers a):active { transform: translateY(1px); }
 }

@@ -60,6 +60,21 @@ async function loadRelease() {
   }
 }
 
+const track = document.querySelector('.tyller-track');
+track.hidden = false;
 loadRelease().catch(() => {
   // The original links point to the release list when the API is unavailable.
+}).finally(() => {
+  track.hidden = true;
 });
+
+if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('entered');
+      observer.unobserve(entry.target);
+    }
+  });
+  document.querySelectorAll('main > section:not(.hero), figure').forEach(section => observer.observe(section));
+}

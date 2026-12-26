@@ -28,7 +28,16 @@
   </header>
   <main id="top">
     <section class="hero">
-      <div class="mark"><img src="./assets/tyller.svg" width="88" height="88" alt=""></div>
+      <div class="mark" aria-hidden="true">
+        <img src="./assets/tyller.svg" width="88" height="88" alt="">
+        <span class="tyller-mark">
+          <svg viewBox="0 0 1024 1024" fill="none" stroke="currentColor" stroke-width="92" stroke-linecap="round">
+            <path d="M227 724 527 524" opacity=".4"/>
+            <path d="M227 324 527 524"/>
+            <circle cx="527" cy="524" r="38" fill="currentColor"/>
+          </svg>
+        </span>
+      </div>
       <h1>Tyller</h1>
       <p class="tagline">Steering AI coding agents</p>
       <p class="intro">A lightweight, terminal-first IDE for engineering managers, tech leads, founders and solo builders who run several agents, review their work and decide what ships.</p>
@@ -71,13 +80,13 @@
                 <p><b>›</b> Split the search work between two workers.</p>
                 <div>• Review the ranking rules</div>
                 <div>• Test the search route</div>
-                <p>Waiting for reports…</p>
+                <p class="terminal-step">Waiting for reports…</p>
               </div>
             </div>
             <div class="tasks">
               <div>Agents &amp; tasks</div>
               <p><i></i>Codex <small>Coordinator</small></p>
-              <div>Needs you</div>
+              <div><i class="attention"></i>Needs you</div>
               <p class="question">Review ranking rules <small>Claude Code · Worker</small><strong>Include archived items?</strong></p>
               <div>In progress</div>
               <p>Test search route <small>OpenCode · Worker</small></p>
@@ -105,7 +114,7 @@
                 <div><b>~/atlas</b> $ opencode</div>
                 <p><b>›</b> Compare the two ranking rules and save the results.</p>
                 <div>• Ran the search tests</div>
-                <div>• Wrote results.xlsx</div>
+                <div class="terminal-step">• Wrote results.xlsx</div>
               </div>
             </div>
             <div class="sheet">
@@ -187,17 +196,13 @@
         </li>
         <li>
           <svg width="22" height="22" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round">
-            <g id="agent-code">
-              <path d="M16 6.99998L19.0664 9.64296C20.3554 10.7541 21 11.3096 21 12C21 12.6903 20.3555 13.2459 19.0664 14.357L16 17"/>
-              <path d="M8 6.99998L4.93365 9.64296C3.64455 10.7541 3 11.3096 3 12C3 12.6903 3.64455 13.2459 4.93365 14.357L8 17"/>
-            </g>
+            <path d="M16 6.99998L19.0664 9.64296C20.3554 10.7541 21 11.3096 21 12C21 12.6903 20.3555 13.2459 19.0664 14.357L16 17"/>
+            <path d="M8 6.99998L4.93365 9.64296C3.64455 10.7541 3 11.3096 3 12C3 12.6903 3.64455 13.2459 4.93365 14.357L8 17"/>
           </svg>
           OpenCode
         </li>
         <li>
-          <svg width="22" height="22" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round">
-            <use href="#agent-code"/>
-          </svg>
+          <img src="./assets/kilo-dark.svg" width="22" height="22" loading="lazy" alt="">
           Kilo Code
         </li>
         <li>
@@ -222,7 +227,7 @@
     </section>
 
     <section id="install">
-      <h2>Install Tyller <span id="version"></span></h2>
+      <h2>Install Tyller <span id="version"></span><span class="tyller-track" aria-hidden="true" hidden></span></h2>
       <p>Run <code>npm i -g tyller</code> and then <code>tyller</code>, or download an installer.</p>
       <div class="installers">
         <a href="https://github.com/mahdyarief/tyller/releases" data-os="Windows">Windows <small>x64 · EXE</small></a>
