@@ -14,8 +14,8 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Tyller’s prompt tiller icon and the tagline Steering AI coding agents">
   <link rel="icon" href="./assets/icon.png">
-  <link rel="stylesheet" href="./style.css?v=6">
-  <script defer src="./site.js?v=4"></script>
+  <link rel="stylesheet" href="./style.css?v=7">
+  <script defer src="./site.js?v=5"></script>
 </head>
 <body>
   <header>
@@ -73,68 +73,89 @@
         <p>Turn on orchestration to let a coordinator propose workers. Approve their starts, answer questions and review task reports in the Agents panel.</p>
       </div>
       <figure>
-        <div class="window" aria-hidden="true">
-          <div class="bar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12C2 8.31087 2 6.4663 2.81382 5.15877C3.1149 4.67502 3.48891 4.25427 3.91891 3.91554C5.08116 3 6.72077 3 10 3H14C17.2792 3 18.9188 3 20.0811 3.91554C20.5111 4.25427 20.8851 4.67502 21.1862 5.15877C22 6.4663 22 8.31087 22 12C22 15.6891 22 17.5337 21.1862 18.8412C20.8851 19.325 20.5111 19.7457 20.0811 20.0845C18.9188 21 17.2792 21 14 21H10C6.72077 21 5.08116 21 3.91891 20.0845C3.48891 19.7457 3.1149 19.325 2.81382 18.8412C2 17.5337 2 15.6891 2 12Z"/><path d="M9.5 3L9.5 21"/><path d="M5 7H6M5 10H6"/></svg><span>atlas</span><span class="active">Search</span><span class="plus">+</span><span class="agents">Agents</span></div>
-          <div class="panes">
-            <div class="terminal">
-              <div class="tabs"><span class="active"><i></i>Codex</span><span>Claude Code</span></div>
-              <div class="output">
-                <div><b>~/atlas</b> $ codex</div>
-                <p><b>›</b> Split the search work between two workers.</p>
-                <div>• Review the ranking rules</div>
-                <div>• Test the search route</div>
-                <p class="terminal-step">Waiting for reports…</p>
-              </div>
-            </div>
-            <div class="tasks">
-              <div>Agents &amp; tasks</div>
-              <p><i></i>Codex <small>Coordinator</small></p>
-              <div><i class="attention"></i>Needs you</div>
-              <p class="question">Review ranking rules <small>Claude Code · Worker</small><strong>Include archived items?</strong></p>
-              <div>In progress</div>
-              <p>Test search route <small>OpenCode · Worker</small></p>
-            </div>
-          </div>
-          <div class="status"><span>atlas</span><span>main</span><span>App</span></div>
-        </div>
-        <figcaption>Illustration of the Agents panel</figcaption>
+        <a class="window screenshot" href="./assets/orchestration.webp">
+          <img src="./assets/orchestration-preview.webp" width="1440" height="866" loading="lazy" alt="The Agents sidebar shows the coordinator and two demo workers, with a question waiting for an answer below the editor.">
+        </a>
+        <figcaption>Screenshot · Orchestration with two demo workers</figcaption>
       </figure>
     </section>
 
     <section class="feature">
       <div>
-        <h2>Read the results beside the terminal</h2>
-        <p>Split a tab to inspect a plan while your agent works. Preview Markdown, PDF, Word documents (.docx) and Excel spreadsheets (.xlsx).</p>
+        <h2>Read the results in Tyller</h2>
+        <p>Read a Markdown report with its Mermaid diagrams in place. Tyller also previews PDFs, Word documents (.docx) and Excel spreadsheets (.xlsx).</p>
         <p>Use the file explorer to find the changes, then review diffs and stage individual hunks in the Git panel.</p>
       </div>
       <figure>
-        <div class="window" aria-hidden="true">
-          <div class="bar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12C2 8.31087 2 6.4663 2.81382 5.15877C3.1149 4.67502 3.48891 4.25427 3.91891 3.91554C5.08116 3 6.72077 3 10 3H14C17.2792 3 18.9188 3 20.0811 3.91554C20.5111 4.25427 20.8851 4.67502 21.1862 5.15877C22 6.4663 22 8.31087 22 12C22 15.6891 22 17.5337 21.1862 18.8412C20.8851 19.325 20.5111 19.7457 20.0811 20.0845C18.9188 21 17.2792 21 14 21H10C6.72077 21 5.08116 21 3.91891 20.0845C3.48891 19.7457 3.1149 19.325 2.81382 18.8412C2 17.5337 2 15.6891 2 12Z"/><path d="M9.5 3L9.5 21"/><path d="M5 7H6M5 10H6"/></svg><span>atlas</span><span class="active">Review</span><span class="plus">+</span></div>
-          <div class="panes">
-            <div class="terminal">
-              <div class="tabs"><span class="active"><i></i>OpenCode</span></div>
-              <div class="output">
-                <div><b>~/atlas</b> $ opencode</div>
-                <p><b>›</b> Compare the two ranking rules and save the results.</p>
-                <div>• Ran the search tests</div>
-                <div class="terminal-step">• Wrote results.xlsx</div>
-              </div>
-            </div>
-            <div class="sheet">
-              <div class="tabs"><span>plan.md</span><span class="active">results.xlsx</span></div>
-              <div>4 rows · 3 columns</div>
-              <table>
-                <tr><td>Query</td><td>Exact</td><td>Prefix</td></tr>
-                <tr><td>map</td><td>12</td><td>18</td></tr>
-                <tr><td>trail</td><td>4</td><td>7</td></tr>
-                <tr><td>lake</td><td>9</td><td>11</td></tr>
-              </table>
-            </div>
-          </div>
-          <div class="status"><span>atlas</span><span>main</span><span>App</span></div>
-        </div>
-        <figcaption>Illustration of a spreadsheet preview</figcaption>
+        <a class="window screenshot" href="./assets/architecture.webp">
+          <img src="./assets/architecture-preview.webp" width="1440" height="866" loading="lazy" alt="A Mermaid flowchart rendered inside the Markdown file architecture.md">
+        </a>
+        <figcaption>Screenshot · A Mermaid block in Markdown</figcaption>
       </figure>
+    </section>
+
+    <section id="features">
+      <h2>Features</h2>
+      <article class="feature">
+        <div>
+          <h3>Preview Markdown beside a terminal</h3>
+          <p>Read a plan with its outline, tables and checklists while you check the working tree in the next card.</p>
+        </div>
+        <figure>
+          <a class="window screenshot" href="./assets/markdown.webp">
+            <img src="./assets/markdown-preview.webp" width="1440" height="866" loading="lazy" alt="A rendered trail search plan with a table and checklist beside a terminal showing Git status">
+          </a>
+          <figcaption>Screenshot · Markdown preview</figcaption>
+        </figure>
+      </article>
+      <article class="feature">
+        <div>
+          <h3>Check your edits in Split view</h3>
+          <p>Edit Markdown on the left and see the rendered document update on the right.</p>
+        </div>
+        <figure>
+          <a class="window screenshot" href="./assets/split.webp">
+            <img src="./assets/split-preview.webp" width="1440" height="866" loading="lazy" alt="Markdown source for plan.md beside its rendered table, checklist and outline">
+          </a>
+          <figcaption>Screenshot · Markdown Split view</figcaption>
+        </figure>
+      </article>
+      <article class="feature">
+        <div>
+          <h3>Keep related files in tabs</h3>
+          <p>Switch between a shell, your plan, source files and the README within the same card.</p>
+        </div>
+        <figure>
+          <a class="window screenshot" href="./assets/tabs.webp">
+            <img src="./assets/tabs-preview.webp" width="1440" height="866" loading="lazy" alt="Four tabs for the Atlas shell, plan.md, catalog.ts and README.md, with the README open">
+          </a>
+          <figcaption>Screenshot · Multiple tabs</figcaption>
+        </figure>
+      </article>
+      <article class="feature">
+        <div>
+          <h3>Work across several cards</h3>
+          <p>Split a main tab into cards to keep your editor and two terminals in view at once.</p>
+        </div>
+        <figure>
+          <a class="window screenshot" href="./assets/cards.webp">
+            <img src="./assets/cards-preview.webp" width="1440" height="866" loading="lazy" alt="Three cards showing search.ts, a directory listing and Git status">
+          </a>
+          <figcaption>Screenshot · Three cards in one main tab</figcaption>
+        </figure>
+      </article>
+      <article class="feature">
+        <div>
+          <h3>Edit Mermaid flowcharts visually</h3>
+          <p>Open a .mmd or .mermaid file in Visual mode to add nodes and connect them on the canvas.</p>
+        </div>
+        <figure>
+          <a class="window screenshot" href="./assets/mermaid.webp">
+            <img src="./assets/mermaid-preview.webp" width="1440" height="866" loading="lazy" alt="The Visual editor for search.mmd showing the trail search flowchart and its editing toolbar">
+          </a>
+          <figcaption>Screenshot · Mermaid Visual editor</figcaption>
+        </figure>
+      </article>
     </section>
 
     <section class="feature" id="remote">

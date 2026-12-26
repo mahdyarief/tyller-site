@@ -92,5 +92,6 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'Intersecti
       observer.unobserve(entry.target);
     }
   });
-  document.querySelectorAll('main > section:not(.hero), figure').forEach(section => observer.observe(section));
+  document.querySelectorAll('main > section:not(.hero), #features article, figure')
+    .forEach(element => observer.observe(element));
 }
