@@ -320,8 +320,15 @@ footer p { margin: 0; }
   .installers a:first-child { grid-column: 1 / -1; }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  /* The boot and reconnect mark from Tyller's web/boot.css. */
+/* The boot and reconnect mark from Tyller's web/boot.css. Owner's choice: it loops always, also under reduced motion. */
+@keyframes tyller-prompt {
+  0%, 100% { transform: translateX(-3px); opacity: 0.45; }
+  30%, 75% { transform: translateX(0); opacity: 1; }
+}
+@keyframes tyller-cursor {
+  0%, 22%, 58%, 100% { opacity: 0.15; }
+  32%, 48%, 68%, 88% { opacity: 1; }
+}
   .mark:has(.tyller-mark) img { display: none; }
   .tyller-mark {
     display: block;
@@ -351,6 +358,7 @@ footer p { margin: 0; }
   @media (max-width: 620px) {
     .tyller-mark { width: 72px; height: 72px; }
   }
+@media (prefers-reduced-motion: no-preference) {
   .tyller-track:not([hidden]) {
     display: block;
     position: absolute;
