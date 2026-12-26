@@ -424,3 +424,5 @@ footer p { margin: 0; }
   }
   :is(.button, button, .installers a):active { transform: translateY(1px); }
 }
+
+.button .count { padding: 1px 7px; border: 1px solid var(--border); border-radius: 999px; color: var(--muted-foreground); font: 500 .75rem/1.4 var(--mono, ui-monospace, monospace); }

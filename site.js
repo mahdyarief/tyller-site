@@ -60,6 +60,22 @@ async function loadRelease() {
   }
 }
 
+async function loadStars() {
+  const response = await fetch('https://api.github.com/repos/mahdyarief/tyller', {
+    credentials: 'omit',
+    referrerPolicy: 'no-referrer'
+  });
+  if (!response.ok) return;
+  const { stargazers_count } = await response.json();
+  if (!Number.isInteger(stargazers_count) || stargazers_count < 1) return;
+  const stars = document.querySelector('#stars');
+  stars.textContent = new Intl.NumberFormat('en', { notation: 'compact' }).format(stargazers_count);
+  stars.hidden = false;
+}
+loadStars().catch(() => {
+  // The button works without the count.
+});
+
 const track = document.querySelector('.tyller-track');
 track.hidden = false;
 loadRelease().catch(() => {
