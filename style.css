@@ -244,7 +244,29 @@ tr:first-child { background: var(--card); }
 .devices code { padding-inline: 12px; }
 .phone { width: min(100%, 160px); justify-self: center; }
 
-.cli p:last-child { color: var(--foreground); text-wrap: balance; }
+.agent-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px 0;
+  margin: 32px auto 0;
+  padding: 0;
+  list-style: none;
+  font-size: .875rem;
+  font-weight: 500;
+}
+.agent-list li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 128px;
+}
+.ownership {
+  margin-top: 28px;
+  font-size: .8125rem;
+  text-wrap: balance;
+}
 #version { color: var(--sidebar-ring); font: 1rem var(--mono); }
 .installers {
   display: grid;
