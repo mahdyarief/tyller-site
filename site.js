@@ -92,6 +92,48 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'Intersecti
       observer.unobserve(entry.target);
     }
   });
-  document.querySelectorAll('main > section:not(.hero), #features article, figure')
+  document.querySelectorAll('.lead, .stage, #remote, .cli, #install')
     .forEach(element => observer.observe(element));
+}
+
+const hero = document.querySelector('.hero .frame');
+hero.querySelector('img').addEventListener('load', syncHero);
+syncHero();
+function syncHero() {
+  const source = hero.querySelector('img').currentSrc;
+  if (source) hero.href = source;
+}
+
+for (const gallery of document.querySelectorAll('.gallery')) {
+  const frame = gallery.querySelector('.frame');
+  let selection;
+  for (const link of gallery.querySelectorAll('.choices a')) {
+    link.addEventListener('click', async event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      selection = link;
+      if (link.hasAttribute('aria-current')) return;
+
+      const next = new Image(2880, 1732);
+      next.src = link.href;
+      next.alt = link.dataset.description;
+      try {
+        await next.decode();
+      } catch {
+        return;
+      }
+      if (selection !== link) return;
+      gallery.querySelector('[aria-current]').removeAttribute('aria-current');
+      link.setAttribute('aria-current', 'true');
+      const previous = frame.firstElementChild;
+      frame.href = link.href;
+      frame.replaceChildren(next);
+      if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        previous.className = 'previous';
+        previous.alt = '';
+        frame.append(previous);
+        setTimeout(() => previous.remove(), 350);
+      }
+    });
+  }
 }

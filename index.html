@@ -12,16 +12,19 @@
   <meta property="og:image" content="https://tyller.us.ci/assets/preview.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Tyller’s prompt tiller icon and the tagline Steering AI coding agents">
+  <meta property="og:image:alt" content="Tyller workspace with a project plan and two terminals">
   <link rel="icon" href="./assets/icon.png">
-  <link rel="stylesheet" href="./style.css?v=7">
-  <script defer src="./site.js?v=5"></script>
+  <link rel="preload" as="image" href="./assets/hero.webp" media="(prefers-color-scheme: dark)">
+  <link rel="preload" as="image" href="./assets/hero-light.webp" media="(prefers-color-scheme: light)">
+  <link rel="stylesheet" href="./style.css?v=8">
+  <script defer src="./site.js?v=6"></script>
 </head>
 <body>
   <header>
     <a class="brand" href="#top"><img src="./assets/tyller.svg" width="36" height="36" alt="">Tyller</a>
     <nav aria-label="Main">
-      <a href="#workspace">Workspace</a>
+      <a href="#workspace">Workers</a>
+      <a href="#preview">Previews</a>
       <a href="#install">Install</a>
       <a href="https://github.com/mahdyarief/tyller">GitHub</a>
     </nav>
@@ -38,151 +41,95 @@
           </svg>
         </span>
       </div>
-      <h1>Tyller</h1>
-      <p class="tagline">Steering AI coding agents</p>
-      <p class="intro">A lightweight, terminal-first IDE for engineering managers, tech leads, founders and solo builders who run several agents, review their work and decide what ships.</p>
+      <h1>Many agents.<br> One workspace<span>.</span></h1>
+      <p class="intro">One agent is testing. Another needs an answer. Tyller lets you steer AI coding agents in real terminals and see what they build beside the code.</p>
       <div class="actions">
         <a class="button primary" id="download" href="https://github.com/mahdyarief/tyller/releases">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2.99969 17.0002C2.99969 17.9302 2.99969 18.3952 3.10192 18.7767C3.37932 19.8119 4.18796 20.6206 5.22324 20.898C5.60474 21.0002 6.06972 21.0002 6.99969 21.0002L16.9997 21.0002C17.9297 21.0002 18.3947 21.0002 18.7762 20.898C19.8114 20.6206 20.6201 19.8119 20.8975 18.7767C20.9997 18.3952 20.9997 17.9302 20.9997 17.0002"/><path d="M16.4998 11.5002C16.4998 11.5002 13.1856 16.0002 11.9997 16.0002C10.8139 16.0002 7.49976 11.5002 7.49976 11.5002M11.9997 15.0002V3.00016"/></svg><span>Download</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2.99969 17.0002C2.99969 17.9302 2.99969 18.3952 3.10192 18.7767C3.37932 19.8119 4.18796 20.6206 5.22324 20.898C5.60474 21.0002 6.06972 21.0002 6.99969 21.0002L16.9997 21.0002C17.9297 21.0002 18.3947 21.0002 18.7762 20.898C19.8114 20.6206 20.6201 19.8119 20.8975 18.7767C20.9997 18.3952 20.9997 17.9302 20.9997 17.0002"/><path d="M16.4998 11.5002C16.4998 11.5002 13.1856 16.0002 11.9997 16.0002C10.8139 16.0002 7.49976 11.5002 7.49976 11.5002M11.9997 15.0002V3.00016"/></svg><span>Download Tyller</span>
         </a>
         <a class="button" id="star" href="https://github.com/mahdyarief/tyller" title="Star Tyller on GitHub">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg>
           <span>Star on GitHub</span><span class="count" id="stars" hidden></span>
         </a>
       </div>
-      <div class="command">
-        <code>npm i -g tyller</code>
-        <button hidden aria-label="Copy npm install command" title="Copy command"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 14.5C7.5 11.2002 7.5 9.55025 8.52513 8.52513C9.55025 7.5 11.2002 7.5 14.5 7.5C17.7998 7.5 19.4497 7.5 20.4749 8.52513C21.5 9.55025 21.5 11.2002 21.5 14.5C21.5 17.7998 21.5 19.4497 20.4749 20.4749C19.4497 21.5 17.7998 21.5 14.5 21.5C11.2002 21.5 9.55025 21.5 8.52513 20.4749C7.5 19.4497 7.5 17.7998 7.5 14.5Z"/><path d="M7.5 16.5C6.10355 16.5 5.40533 16.5 4.84402 16.3036C3.83866 15.9518 3.0482 15.1613 2.69641 14.156C2.5 13.5947 2.5 12.8964 2.5 11.5V9.5C2.5 6.20017 2.5 4.55025 3.52513 3.52513C4.55025 2.5 6.20017 2.5 9.5 2.5H11.5C12.8964 2.5 13.5947 2.5 14.156 2.69641C15.1613 3.0482 15.9518 3.83866 16.3036 4.84402C16.5 5.40533 16.5 6.10355 16.5 7.5"/></svg></button>
-        <span role="status"></span>
-      </div>
+      <a class="frame" href="./assets/hero.webp">
+        <picture>
+          <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.webp">
+          <img src="./assets/hero.webp" width="2880" height="1732" fetchpriority="high" alt="Tyller showing the trail search plan beside two terminals in the Atlas project">
+        </picture>
+      </a>
+      <p class="audience">Built by an engineering manager who also writes code.<br>For engineering managers, tech leads, founders and solo builders.</p>
     </section>
 
-    <section id="workspace" class="pain">
-      <h2>Running several agents at once?</h2>
-      <ul>
-        <li>Which agent is waiting for my answer?</li>
-        <li>Do I need another app to read the report?</li>
-        <li>Can I review the work after I leave my desk?</li>
-      </ul>
-    </section>
-
-    <section class="feature">
-      <div>
-        <h2>See who needs you</h2>
-        <p>Open a project as a Space. Run agents in real terminals and see their status on each tab.</p>
-        <p>Turn on orchestration to let a coordinator propose workers. Approve their starts, answer questions and review task reports in the Agents panel.</p>
+    <section id="workspace">
+      <div class="lead">
+        <div>
+          <span class="label">01 / Orchestration</span>
+          <h2>See who<br> needs you.</h2>
+        </div>
+        <p>Let a Claude coordinator propose Codex and OpenCode workers. Approve them to run in parallel, then follow their tasks and answer questions in the Agents panel.</p>
       </div>
-      <figure>
-        <a class="window screenshot" href="./assets/orchestration.webp">
-          <img src="./assets/orchestration-preview.webp" width="1440" height="866" loading="lazy" alt="The Agents sidebar shows the coordinator and two demo workers, with a question waiting for an answer below the editor.">
-        </a>
-        <figcaption>Screenshot · Orchestration with two demo workers</figcaption>
+      <figure class="gallery">
+        <div class="choices" aria-label="Worker screenshots" role="group">
+          <a href="./assets/orchestration.webp" data-description="Agents panel beside the search code and terminals" aria-current="true">Overview</a>
+          <a href="./assets/coordinator.webp" data-description="Claude demo assigns search tests and a catalog review">Coordinator</a>
+          <a href="./assets/worker-tests.webp" data-description="Codex demo tests the search queries">Codex</a>
+          <a href="./assets/worker-review.webp" data-description="OpenCode demo asks about archived trails">OpenCode</a>
+        </div>
+        <div class="stage">
+          <a class="frame" href="./assets/orchestration.webp">
+            <img src="./assets/orchestration-preview.webp" width="1440" height="866" loading="lazy" alt="Agents panel beside the search code and terminals">
+          </a>
+          <a class="detail" href="./assets/tasks.webp">
+            <img src="./assets/tasks.webp" width="734" height="860" loading="lazy" alt="OpenCode asks whether to include archived trails while Codex tests search queries">
+          </a>
+        </div>
+        <figcaption>Tyller running demo agents · Select a screenshot to enlarge</figcaption>
       </figure>
     </section>
 
-    <section class="feature">
-      <div>
-        <h2>Read the results in Tyller</h2>
-        <p>Read a Markdown report with its Mermaid diagrams in place. Tyller also previews PDFs, Word documents (.docx) and Excel spreadsheets (.xlsx).</p>
-        <p>Use the file explorer to find the changes, then review diffs and stage individual hunks in the Git panel.</p>
+    <section id="preview">
+      <div class="lead">
+        <div>
+          <span class="label">02 / Split view</span>
+          <h2>From source<br> to preview.</h2>
+        </div>
+        <p>Edit Markdown beside the page it renders, or see Mermaid code turn into a diagram. Keep files and terminals together in cards and tabs, with PDF, DOCX and XLSX previews in the same app.</p>
       </div>
-      <figure>
-        <a class="window screenshot" href="./assets/architecture.webp">
-          <img src="./assets/architecture-preview.webp" width="1440" height="866" loading="lazy" alt="A Mermaid flowchart rendered inside the Markdown file architecture.md">
-        </a>
-        <figcaption>Screenshot · A Mermaid block in Markdown</figcaption>
+      <figure class="gallery">
+        <div class="choices" aria-label="Preview screenshots" role="group">
+          <a href="./assets/split.webp" data-description="Markdown source beside the rendered trail search plan" aria-current="true">Markdown</a>
+          <a href="./assets/mermaid-split.webp" data-description="Mermaid source beside the search flowchart">Mermaid</a>
+          <a href="./assets/html-terminal.webp" data-description="Rendered HTML beside the terminal">HTML</a>
+          <a href="./assets/cards.webp" data-description="Search editor and two shell cards">Cards</a>
+          <a href="./assets/tabs.webp" data-description="Plan, catalog, README and shell tabs">Tabs</a>
+        </div>
+        <div class="stage">
+          <a class="frame" href="./assets/split.webp">
+            <img src="./assets/split-preview.webp" width="1440" height="866" loading="lazy" alt="Markdown source beside the rendered trail search plan">
+          </a>
+        </div>
+        <figcaption>Atlas project · Select a screenshot to enlarge</figcaption>
       </figure>
     </section>
 
-    <section id="features">
-      <h2>Features</h2>
-      <article class="feature">
-        <div>
-          <h3>Preview Markdown beside a terminal</h3>
-          <p>Read a plan with its outline, tables and checklists while you check the working tree in the next card.</p>
-        </div>
-        <figure>
-          <a class="window screenshot" href="./assets/markdown.webp">
-            <img src="./assets/markdown-preview.webp" width="1440" height="866" loading="lazy" alt="A rendered trail search plan with a table and checklist beside a terminal showing Git status">
-          </a>
-          <figcaption>Screenshot · Markdown preview</figcaption>
-        </figure>
-      </article>
-      <article class="feature">
-        <div>
-          <h3>Check your edits in Split view</h3>
-          <p>Edit Markdown on the left and see the rendered document update on the right.</p>
-        </div>
-        <figure>
-          <a class="window screenshot" href="./assets/split.webp">
-            <img src="./assets/split-preview.webp" width="1440" height="866" loading="lazy" alt="Markdown source for plan.md beside its rendered table, checklist and outline">
-          </a>
-          <figcaption>Screenshot · Markdown Split view</figcaption>
-        </figure>
-      </article>
-      <article class="feature">
-        <div>
-          <h3>Keep related files in tabs</h3>
-          <p>Switch between a shell, your plan, source files and the README within the same card.</p>
-        </div>
-        <figure>
-          <a class="window screenshot" href="./assets/tabs.webp">
-            <img src="./assets/tabs-preview.webp" width="1440" height="866" loading="lazy" alt="Four tabs for the Atlas shell, plan.md, catalog.ts and README.md, with the README open">
-          </a>
-          <figcaption>Screenshot · Multiple tabs</figcaption>
-        </figure>
-      </article>
-      <article class="feature">
-        <div>
-          <h3>Work across several cards</h3>
-          <p>Split a main tab into cards to keep your editor and two terminals in view at once.</p>
-        </div>
-        <figure>
-          <a class="window screenshot" href="./assets/cards.webp">
-            <img src="./assets/cards-preview.webp" width="1440" height="866" loading="lazy" alt="Three cards showing search.ts, a directory listing and Git status">
-          </a>
-          <figcaption>Screenshot · Three cards in one main tab</figcaption>
-        </figure>
-      </article>
-      <article class="feature">
-        <div>
-          <h3>Edit Mermaid flowcharts visually</h3>
-          <p>Open a .mmd or .mermaid file in Visual mode to add nodes and connect them on the canvas.</p>
-        </div>
-        <figure>
-          <a class="window screenshot" href="./assets/mermaid.webp">
-            <img src="./assets/mermaid-preview.webp" width="1440" height="866" loading="lazy" alt="The Visual editor for search.mmd showing the trail search flowchart and its editing toolbar">
-          </a>
-          <figcaption>Screenshot · Mermaid Visual editor</figcaption>
-        </figure>
-      </article>
-    </section>
-
-    <section class="feature" id="remote">
+    <section id="remote">
       <div>
-        <h2>Run it anywhere</h2>
-        <p>On Windows, macOS or Linux, turn on Remote in Settings and pair a device. Open the same Spaces at <code>/app</code> in a browser or on your phone.</p>
-        <h3>On a headless server</h3>
-        <ol>
-          <li>Install Tyller on your VPS. On Linux, include WebKitGTK 4.1 and GTK 3.</li>
-          <li>On your Tailscale network, start <code>tyller --remote-serve --bind tailscale</code>.</li>
-          <li>Open the one-time pairing link printed by the server on your first device. Use <code>/app</code> for the full workspace.</li>
-        </ol>
+        <span class="label">03 / Remote access</span>
+        <h2>Take your Space<br> with you.</h2>
+        <p>Run Tyller on Windows, macOS or Linux. Pair your browser or phone in Settings → Remote and open <code>/app</code> to see the Spaces you share.</p>
+        <details>
+          <summary>Run on a headless VPS</summary>
+          <ol>
+            <li>Install Tyller on your VPS. On Linux, include WebKitGTK 4.1 and GTK 3.</li>
+            <li>On your Tailscale network, start <code>tyller --remote-serve --bind tailscale</code>.</li>
+            <li>Open the one-time pairing link printed by the server on your first device. Use <code>/app</code> for the full workspace.</li>
+          </ol>
+        </details>
       </div>
-      <figure>
-        <div class="network" aria-hidden="true">
-          <div class="hosts">
-            <div class="device"><span>Desktop</span><code>Settings → Remote</code></div>
-            <div class="device"><span>Headless server</span><code>tyller --remote-serve</code></div>
-          </div>
-          <div class="pair">Pair a device</div>
-          <div class="devices">
-            <div class="device browser"><span>Browser · /app</span><code><b>~/atlas</b> $ git status</code><code>On branch main</code></div>
-            <div class="device phone"><span>Phone · /app</span><code>atlas</code><code>Agents</code><code>Needs you</code></div>
-          </div>
-        </div>
-        <figcaption>Either host can serve the workspace to paired devices</figcaption>
-      </figure>
+      <a class="frame" href="./assets/phone.webp">
+        <img src="./assets/phone-preview.webp" width="468" height="966" loading="lazy" alt="Trail search plan in the paired phone browser">
+      </a>
     </section>
 
     <section class="cli">
@@ -279,7 +226,12 @@
 
     <section id="install">
       <h2>Install Tyller <span id="version"></span><span class="tyller-track" aria-hidden="true" hidden></span></h2>
-      <p>Run <code>npm i -g tyller</code> and then <code>tyller</code>, or download an installer.</p>
+      <p>Install with npm and run <code>tyller</code>, or choose an installer.</p>
+      <div class="command">
+        <code>npm i -g tyller</code>
+        <button hidden aria-label="Copy npm install command" title="Copy command"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 14.5C7.5 11.2002 7.5 9.55025 8.52513 8.52513C9.55025 7.5 11.2002 7.5 14.5 7.5C17.7998 7.5 19.4497 7.5 20.4749 8.52513C21.5 9.55025 21.5 11.2002 21.5 14.5C21.5 17.7998 21.5 19.4497 20.4749 20.4749C19.4497 21.5 17.7998 21.5 14.5 21.5C11.2002 21.5 9.55025 21.5 8.52513 20.4749C7.5 19.4497 7.5 17.7998 7.5 14.5Z"/><path d="M7.5 16.5C6.10355 16.5 5.40533 16.5 4.84402 16.3036C3.83866 15.9518 3.0482 15.1613 2.69641 14.156C2.5 13.5947 2.5 12.8964 2.5 11.5V9.5C2.5 6.20017 2.5 4.55025 3.52513 3.52513C4.55025 2.5 6.20017 2.5 9.5 2.5H11.5C12.8964 2.5 13.5947 2.5 14.156 2.69641C15.1613 3.0482 15.9518 3.83866 16.3036 4.84402C16.5 5.40533 16.5 6.10355 16.5 7.5"/></svg></button>
+        <span role="status"></span>
+      </div>
       <div class="installers">
         <a href="https://github.com/mahdyarief/tyller/releases" data-os="Windows">Windows <small>x64 · EXE</small></a>
         <a href="https://github.com/mahdyarief/tyller/releases" data-os="macOS" data-arch="aarch64">macOS <small>Apple silicon · DMG</small></a>
@@ -290,9 +242,15 @@
       <a class="releases" href="https://github.com/mahdyarief/tyller/releases">All releases <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6.65032C9 6.65032 15.9383 6.10759 16.9154 7.08463C17.8924 8.06167 17.3496 15 17.3496 15M16.5 7.5L6.5 17.5"/></svg></a>
     </section>
 
-    <section class="cli" id="credits">
-      <h2>Credits</h2>
-      <p>Tyller is inspired by and based on <a href="https://terax.app/" rel="noopener">Terax</a> by crynta, an open-source terminal (Apache 2.0), adapted to one person's way of steering several agents. Thank you to its authors.</p>
+    <section id="credits">
+      <div>
+        <h2>Open source</h2>
+        <p>Explore the <a href="https://github.com/mahdyarief/tyller">source on GitHub</a> or read the <a href="./LICENSE">Apache 2.0 license</a>.</p>
+      </div>
+      <div>
+        <h2>Credits</h2>
+        <p>Tyller builds on <a href="https://terax.app/">Terax</a>, an open-source terminal under Apache 2.0. Thank you to its contributors.</p>
+      </div>
     </section>
   </main>
   <footer>

@@ -14,4 +14,4 @@ Once the repository has a remote, select GitHub Actions as the source in Setting
 
 ## Assets
 
-The logo, icon and Apache 2.0 licence come from Tyller. Inter and JetBrains Mono use the SIL Open Font License. The inline Hugeicons use the MIT licence. See the notices in `assets/`. The workspace illustrations use synthetic examples.
+The logo, icon and Apache 2.0 licence come from Tyller. Inter and JetBrains Mono use the SIL Open Font License. The inline Hugeicons use the MIT licence. See the notices in `assets/`. The screenshots show a real Tyller workspace with a synthetic project and demo agents.
