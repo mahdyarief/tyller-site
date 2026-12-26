@@ -288,7 +288,7 @@ tr:first-child { background: var(--card); }
 .installers a { padding: 14px 4px; background: var(--card); }
 .installers a:hover { background: var(--secondary); }
 .installers small { display: block; color: var(--muted-foreground); font-weight: 400; }
-.releases, footer p a { text-decoration: underline; text-underline-offset: 4px; }
+.releases, footer p a, #credits a { text-decoration: underline; text-underline-offset: 4px; }
 footer p { margin: 0; }
 
 @media (max-width: 960px) {
@@ -426,3 +426,6 @@ footer p { margin: 0; }
 }
 
 .button .count { padding: 1px 7px; border: 1px solid var(--border); border-radius: 999px; color: var(--muted-foreground); font: 500 .75rem/1.4 var(--mono, ui-monospace, monospace); }
+#credits { text-align: center; }
+#credits p { max-width: 560px; margin-inline: auto; }
+#credits a { color: var(--foreground); }
