@@ -249,9 +249,9 @@ tr:first-child { background: var(--card); }
 .phone { width: min(100%, 160px); justify-self: center; }
 
 .agent-list {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  max-width: 720px;
   gap: 24px 0;
   margin: 32px auto 0;
   padding: 0;
@@ -264,7 +264,9 @@ tr:first-child { background: var(--card); }
   flex-direction: column;
   align-items: center;
   gap: 8px;
-  width: 128px;
+}
+@media (max-width: 620px) {
+  .agent-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .ownership {
   margin-top: 28px;
